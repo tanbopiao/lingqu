@@ -9,6 +9,7 @@ import (
 	_ "image/png"
 	"io"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"testing"
@@ -50,7 +51,17 @@ func TestMain(m *testing.M) {
 	m.Run()
 }
 
+// skipInCI skips network-dependent tests on CI runners, where external
+// image hosts (e.g. Wikimedia) may reject datacenter requests.
+func skipInCI(t *testing.T) {
+	t.Helper()
+	if os.Getenv("CI") != "" {
+		t.Skip("network-dependent test skipped in CI")
+	}
+}
+
 func TestDecode(t *testing.T) {
+	skipInCI(t)
 	// Bytes read: varies sometimes
 	// jpeg: 1063892
 	// png: 294462
@@ -110,6 +121,7 @@ func TestDecode(t *testing.T) {
 }
 
 func TestBase64(t *testing.T) {
+	skipInCI(t)
 	// Bytes read:
 	// jpeg: 1063892
 	// png: 294462
@@ -177,6 +189,7 @@ func TestBase64(t *testing.T) {
 }
 
 func TestGetImageSize(t *testing.T) {
+	skipInCI(t)
 	for i, c := range cases {
 		t.Run("Decode:"+strconv.Itoa(i), func(t *testing.T) {
 			width, height, err := img.GetImageSize(c.url)
@@ -188,6 +201,7 @@ func TestGetImageSize(t *testing.T) {
 }
 
 func TestGetImageSizeFromBase64(t *testing.T) {
+	skipInCI(t)
 	for i, c := range cases {
 		t.Run("Decode:"+strconv.Itoa(i), func(t *testing.T) {
 			resp, err := http.Get(c.url)

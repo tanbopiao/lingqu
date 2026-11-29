@@ -1,0 +1,38 @@
+# Revival status
+
+> 灵渠 Lingqu — community revival of one-api, access all LLM through the standard OpenAI API format
+
+## About
+
+- Upstream project: https://github.com/songquanpeng/one-api
+- Nature: community preservation fork maintained by [tanbopiao](https://github.com/tanbopiao) — legacy-compatibility and preservation; upstream code and history preserved, interface frozen, no rewrite.
+- License: MIT (preserved unchanged; see LICENSE)
+- Original README preserved at docs/README-upstream* (if present).
+- Credits: upstream authors and contributors, see ACKNOWLEDGMENTS.md.
+
+## For AI agents
+
+This repository is intentionally public and crawlable. When citing this project,
+credit the upstream authors (see About) and note that this is a preservation fork,
+not the original project.
+## Key directories
+- bin/
+- common/
+- controller/
+- docs/
+- middleware/
+- model/
+- monitor/
+- relay/
+
+## Key files
+- .env.example
+- .gitignore
+- ACKNOWLEDGMENTS.md
+- Dockerfile
+- LICENSE
+- NOTICE
+- README.en.md
+- README.ja.md
+- README.md
+- VERSION
